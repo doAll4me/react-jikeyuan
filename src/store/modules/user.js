@@ -5,11 +5,13 @@ import { request } from "@/utils";
 const userStore = createSlice({
     name: 'user',
     initialState: {
-        token: ''
+        token: localStorage.getItem('token_key') || ''
     },
     reducers: {
         setToken(state, action) {
             state.token = action.payload
+            // 本地存储一份token，防止刷新页面丢失
+            localStorage.setItem('token_key', action.payload)
         }
     }
 })
@@ -21,7 +23,9 @@ const userReducer = userStore.reducer
 const fetchLogin = (loginForm) => {
     return async (dispatch) => {
         const res = await request.post('/authorizations', loginForm)
-        dispatch(setToken(res.data))
+        dispatch(setToken(res.data.data.refresh_token))
+        // console.log(res.data.data.refresh_token);
+
     }
 }
 

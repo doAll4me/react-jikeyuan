@@ -10,7 +10,7 @@ const Login = () => {
     const navigate = useNavigate()
     // 提交表单记录用户输入的函数
     const onFinish = async (values) => {
-        // console.log('Success:', values);
+        console.log('Success:', values);
         // 1.存储用户token
         await dispatch(fetchLogin(values))
         // 2.提示用户登录成功
