@@ -2,7 +2,7 @@ import { Card, Form, Input, Button, Checkbox, message } from 'antd'
 import logo from '@/assets/logo.png'
 import './index.scss'
 import { useDispatch } from 'react-redux'
-import { fetchLogin } from '@/store/modules/user'
+import { fetchLogin} from '@/store/modules/user'
 import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
