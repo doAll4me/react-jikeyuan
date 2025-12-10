@@ -1,17 +1,18 @@
 // 用户相关的状态管理
 import { createSlice } from "@reduxjs/toolkit";
 import { request } from "@/utils";
+import { setToken as _setToken, getToken, removeToken } from "@/utils";
 
 const userStore = createSlice({
     name: 'user',
     initialState: {
-        token: localStorage.getItem('token_key') || ''
+        token: getToken() || ''
     },
     reducers: {
         setToken(state, action) {
             state.token = action.payload
             // 本地存储一份token，防止刷新页面丢失
-            localStorage.setItem('token_key', action.payload)
+            _setToken(action.payload)
         }
     }
 })
