@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { request } from "@/utils";
 import { setToken as _setToken, getToken, removeToken } from "@/utils";
+import { loginAPI, getProfileAPI } from "@/apis/user";
 
 const userStore = createSlice({
     name: 'user',
@@ -32,7 +33,7 @@ const userReducer = userStore.reducer
 // 异步方法封装 获取用户token
 const fetchLogin = (loginForm) => {
     return async (dispatch) => {
-        const res = await request.post('/authorizations', loginForm)
+        const res = await loginAPI(loginForm)
         dispatch(setToken(res.data.data.token))
         // console.log(res.data.data.refresh_token);
 
@@ -42,9 +43,9 @@ const fetchLogin = (loginForm) => {
 // 异步方法封装 获取用户信息
 const fetchUserInfo = () => {
     return async (dispatch) => {
-        const res = await request.get('/user/profile')
-        dispatch(setUserInfo(res.data.data))
+        const res = await getProfileAPI()
         // console.log(res.data.data);
+        dispatch(setUserInfo(res.data.data))
     }
 }
 
